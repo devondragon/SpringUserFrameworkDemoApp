@@ -9,6 +9,20 @@ the library.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-11-30
+
+### Changed
+- Spring Boot upgraded from 4.1.1 to 4.2.0 and Spring User Framework from 5.4.1 to 5.4.2
+  (`build.gradle`). No application code or configuration changes were needed
+- Removed the `postgresql.version` 42.7.12 override. The Spring Boot 4.2.0 BOM manages 42.7.14,
+  which already includes the GHSA-j92g-9f8w-j867 fix
+
+### Fixed
+- The framework's message bundle (`messages/dsspringusermessages`) is now added to this app's
+  `spring.messages.basename`. In framework 5.0.0 through 5.4.1 it was never loaded, so framework
+  messages this app does not define, such as the passkey-registered email text, rendered as `??key??`.
+  The fix is framework-side; this app needed only the version bump
+
 ## 2026-08-18
 
 ### Changed

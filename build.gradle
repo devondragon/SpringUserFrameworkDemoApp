@@ -1,6 +1,6 @@
 plugins {
   id 'java'
-  id 'org.springframework.boot' version '4.1.1'
+  id 'org.springframework.boot' version '4.2.0'
   id 'io.spring.dependency-management' version '1.1.7'
   id "com.github.ben-manes.versions" version "0.61.0"
 
@@ -14,12 +14,6 @@ java {
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
-
-// Force the patched PostgreSQL JDBC driver ahead of the Spring Boot 4.1.1 BOM (which still manages
-// 42.7.11). 42.7.12 fixes GHSA-j92g-9f8w-j867 (silent channel-binding auth downgrade). The demo defaults
-// to MariaDB and never opens a Postgres connection, so this is supply-chain hygiene rather than an active
-// fix; drop this override once a future Boot BOM manages 42.7.12+.
-ext['postgresql.version'] = '42.7.12'
 
 // Define the configurations used in the project
 configurations {
@@ -47,7 +41,7 @@ dependencies {
     // DigitalSanctuary Spring User Framework
     // 5.3.4 aligns the passkey enrollment freshness denial to HTTP 401 + step-up-required (library #371),
     // which this demo's webauthn-register.js and step-up E2E exercise; 5.3.3 added the step-up primitive.
-    implementation 'com.digitalsanctuary:ds-spring-user-framework:5.4.1'
+    implementation 'com.digitalsanctuary:ds-spring-user-framework:5.4.2'
 
     // WebAuthn support (Passkey authentication)
     implementation 'org.springframework.security:spring-security-webauthn'
