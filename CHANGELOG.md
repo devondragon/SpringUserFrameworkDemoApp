@@ -9,6 +9,14 @@ the library.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-22
+
+### Security
+- Spring Boot upgraded from 4.2.0 to 4.2.1 (`build.gradle`), which moves embedded Tomcat from
+  11.0.27 to 11.0.30. Tomcat 11.0.29 fixed CVE-2026-118028, where some RewriteValve rule matches
+  do not stop processing. This app does not configure RewriteValve. No application code or
+  configuration changes were needed
+
 ## 2026-11-30
 
 ### Changed
