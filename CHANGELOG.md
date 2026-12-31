@@ -9,6 +9,20 @@ the library.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-31
+
+### Changed
+- Spring User Framework upgraded from 5.4.2 to 5.4.3 (`build.gradle`). No application code or
+  configuration changes were needed
+
+### Fixed
+- Login no longer depends on how the email is capitalized. The framework stores emails in lowercase
+  but looked them up exactly as typed, so a different capitalization failed on databases that compare
+  strings case-sensitively, such as PostgreSQL and the H2 database these tests use. The fix is
+  framework-side
+- `SecurityConfigurationTest` and `AuthenticationIntegrationTest` expected a login with an uppercase
+  email to fail. They now expect it to succeed
+
 ## 2026-12-22
 
 ### Security
