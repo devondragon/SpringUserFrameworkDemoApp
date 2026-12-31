@@ -308,15 +308,15 @@ class AuthenticationIntegrationTest {
     }
 
     @Test
-    @DisplayName("Should handle case-sensitive email")
-    void login_differentCaseEmail_failsAuthentication() throws Exception {
-        // The implementation is case-sensitive, so uppercase email should fail
+    @DisplayName("Should authenticate when the email is typed in a different case")
+    void login_differentCaseEmail_authenticates() throws Exception {
+        // Since library 5.4.3, login ignores how the email is capitalized
         mockMvc.perform(post(loginActionURI)
                         .param("username", TEST_EMAIL.toUpperCase())
                         .param("password", TEST_PASSWORD)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl(loginPageURI + "?error"))
-                .andExpect(unauthenticated());
+                .andExpect(redirectedUrl(loginSuccessURI))
+                .andExpect(authenticated().withUsername(TEST_EMAIL));
     }
 }
