@@ -12,8 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## 2026-12-31
 
 ### Changed
-- Spring User Framework upgraded from 5.4.2 to 5.4.3 (`build.gradle`). No application code or
-  configuration changes were needed
+- Spring User Framework upgraded from 5.4.2 to 5.4.3 and then 5.4.4 (`build.gradle`). No application
+  code or configuration changes were needed
 
 ### Fixed
 - Login no longer depends on how the email is capitalized. The framework stores emails in lowercase
@@ -22,6 +22,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   framework-side
 - `SecurityConfigurationTest` and `AuthenticationIntegrationTest` expected a login with an uppercase
   email to fail. They now expect it to succeed
+- The passkey registration email and its audit log entry are no longer lost at random. The framework
+  loaded the user from two threads at once (devondragon/SpringUserFramework#414), which also made the
+  `chromium-step-up` email test fail intermittently in CI. Fixed in framework 5.4.4
 
 ## 2026-12-22
 
